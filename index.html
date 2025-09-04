@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Strategic Initiatives 2025 - Sulaiman Al Rajhi University</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.6s ease;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .slide.hidden {
+            display: none;
+        }
+
+        .title-slide {
+            text-align: center;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .title-slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-20px, -20px) rotate(180deg); }
+        }
+
+        .title-slide h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .title-slide .university {
+            font-size: 1.8rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .slide h2 {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .slide h2::before {
+            content: '📊';
+            margin-right: 15px;
+            font-size: 2rem;
+        }
+
+        .status-badge {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-left: auto;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+        }
+
+        .content-section {
+            margin: 25px 0;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            background: linear-gradient(90deg, rgba(52, 152, 219, 0.05) 0%, transparent 100%);
+            border-radius: 0 10px 10px 0;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-content {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .achievements { border-left-color: #27ae60; background: linear-gradient(90deg, rgba(39, 174, 96, 0.05) 0%, transparent 100%); }
+        .challenges { border-left-color: #e74c3c; background: linear-gradient(90deg, rgba(231, 76, 60, 0.05) 0%, transparent 100%); }
+        .improvements { border-left-color: #f39c12; background: linear-gradient(90deg, rgba(243, 156, 18, 0.05) 0%, transparent 100%); }
+        .initiatives { border-left-color: #9b59b6; background: linear-gradient(90deg, rgba(155, 89, 182, 0.05) 0%, transparent 100%); }
+        .cumulative { border-left-color: #34495e; background: linear-gradient(90deg, rgba(52, 73, 94, 0.05) 0%, transparent 100%); }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            color: #333;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .title-slide h1 {
+                font-size: 2.5rem;
+            }
+            
+            .slide h2 {
+                font-size: 1.8rem;
+            }
+            
+            .navigation {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .nav-btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-counter" id="slideCounter">1 / 11</div>
+
+    <div class="presentation-container">
+        <!-- Title Slide -->
+        <div class="slide active title-slide">
+            <h1>HR Strategic Initiatives 2025</h1>
+            <div class="university">Sulaiman Al Rajhi University</div>
+        </div>
+
+        <!-- Slide 1: Organizational Structure -->
+        <div class="slide hidden">
+            <h2>Developing the University's Organizational Structure <span class="status-badge">In Progress</span></h2>
+            
+            <div class="content-section achievements">
+                <div class="section-title">🎯 Prominent Achievements</div>
+                <div class="section-content">Organizational chart revised (May 2025) into University, Hospital, and Shared Services divisions; cost centers defined.</div>
+            </div>
+
+            <div class="content-section challenges">
+                <div class="section-title">⚠️ Prominent Challenges</div>
+                <div class="section-content">Complex cross-unit coordination; partial SAP–Oracle HCM integration; limited resources; resistance to change.</div>
+            </div>
+
+            <div class="content-section improvements">
+                <div class="section-title">💡 Improvement Suggestions</div>
+                <div class="section-content">Strengthen change management; leadership training; automate approvals; improve data governance.</div>
+            </div>
+
+            <div class="content-section initiatives">
+                <div class="section-title">🚀 New Initiatives</div>
+                <div class="section-content">Annual structure review; digital approval workflows; competency-based job profiles.</div>
+            </div>
+
+            <div class="content-section cumulative">
+                <div class="section-title">📈 Cumulative Achievements</div>
+                <div class="section-content">Departments and roles mapped; cost allocation framework launched.</div>
+            </div>
+        </div>
+
+        <!-- Slide 2: HR Policies -->
+        <div class="slide hidden">
+            <h2>Updating & Documenting HR Policies and Employee Handbook <span class="status-badge">In Progress</span></h2>
+            
+            <div class="content-section achievements">
+                <div class="section-title">🎯 Prominent Achievements</div>
+                <div class="section-content">65% of HR policies updated; draft handbook aligned with Saudi Labor Law.</div>
+            </div>
+
+            <div class="content-section challenges">
+                <div class="section-title">⚠️ Prominent Challenges</div>
+                <div class="section-content">Frequent regulation changes; slow inter-departmental reviews.</div>
+            </div>
+
+            <div class="content-section improvements">
+                <div class="section-title">💡 Improvement Suggestions</div>
+                <div class="section-content">Quarterly policy audits; centralized digital policy library; legal engagement early.</div>
+            </div>
+
+            <div class="content-section initiatives">
+                <div class="section-title">🚀 New Initiatives</div>
+                <div class="section-content">Awareness campaigns; online HR policy hub.</div>
+            </div>
+
+            <div class="content-section cumulative">
+                <div class="section-title">📈 Cumulative Achievements</div>
+                <div class="section-content">HR policies standardized and compliant with 2025 Labor Code.</div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Performance Management -->
+        <div class="slide hidden">
+            <h2>Activating Performance Management System <span class="status-badge">In Progress</span></h2>
+            
+            <div class="content-section achievements">
+                <div class="section-title">🎯 Prominent Achievements</div>
+                <div class="section-content">Rapid progress made in Oracle Talent Management implementation; design stage reached for a comprehensive performance appraisal framework. Four distinct appraisal systems are being developed: 1. Academic Leadership Staff, 2. Academic Staff, 3. Administrative Leaders, 4. Administrative Staff.</div>
+            </div>
+
+            <div class="content-section challenges">
+                <div class="section-title">⚠️ Prominent Challenges</div>
+                <div class="section-content">Ensuring line managers are adequately trained to coach and guide staff, and equipping all employees with the skills to set clear, measurable goals aligned with organizational objectives.</div>
+            </div>
+
+            <div class="content-section improvements">
+                <div class="section-title">💡 Improvement Suggestions</div>
+                <div class="section-content">Conduct focused training for line managers on coaching skills, SMART goal-setting, and appraisal conversations; provide workshops for all staff to set measurable, aligned goals; create step-by-step Oracle Talent guides to ensure consistency.</div>
+            </div>
+
+            <div class="content-section initiatives">
+                <div class="section-title">🚀 New Initiatives</div>
+                <div class="section-content">Launch Oracle-based analytics dashboards for real-time performance tracking; integrate succession planning and promotion workflows; introduce peer-feedback features to enhance engagement.</div>
+            </div>
+
+            <div class="content-section cumulative">
+                <div class="section-title">📈 Cumulative Achievements</div>
+                <div class="section-content">Working actively on Oracle Talent Management; basic structure of the Performance Management System has been established.</div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Wages & Benefits -->
+        <div class="slide hidden">
+            <h2>Updating Wages, Benefits and Competencies System <span class="status-badge">In Progress</span></h2>
+            
+            <div class="content-section achievements">
+                <div class="section-title">🎯 Prominent Achievements</div>
+                <div class="section-content">Detailed review of pay and benefits structure completed; automation plans drafted; progress made on integrating payroll and competencies within Oracle Core HCM.</div>
+            </div>
+
+            <div class="content-section challenges">
+                <div class="section-title">⚠️ Prominent Challenges</div>
+                <div class="section-content">Previously, there were significant variations and inconsistencies in allowances and benefits. A thorough review was conducted, and all data has now been structured and uploaded into Oracle HCM to ensure consistency and prevent future discrepancies.</div>
+            </div>
+
+            <div class="content-section improvements">
+                <div class="section-title">💡 Improvement Suggestions</div>
+                <div class="section-content">Establish a clear, organization-wide pay framework; conduct regular benchmarking; fully automate payroll and allowance processes; integrate competencies with job profiles.</div>
+            </div>
+
+            <div class="content-section initiatives">
+                <div class="section-title">🚀 New Initiatives</div>
+                <div class="section-content">Introduce HR cost optimization KPIs; launch Oracle-driven workflows for allowances and payroll approvals; competency-based workforce planning.</div>
+            </div>
+
+            <div class="content-section cumulative">
+                <div class="section-title">📈 Cumulative Achievements</div>
+                <div class="section-content">Oracle Core HCM is now in the final stages of preparation, with a targeted go-live by the end of October 2025. Payroll, allowances, and competencies frameworks are fully aligned for launch.</div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Training Needs Analysis -->
+        <div class="slide hidden">
+            <h2>Training Needs Analysis (TNA) <span class="status-badge">In Progress</span></h2>
+            
+            <div class="content-section achievements">
+                <div class="section-title">🎯 Prominent Achievements</div>
+                <div class="section-content">Developed plan to leverage Oracle Talent Management to identify employee weaknesses through performance data and competency mapping; initial TNA framework designed.</div>
+            </div>
+
+            <div class="content-section challenges">
+                <div class="section-title">⚠️ Prominent Challenges</div>
+                <div class="section-content">Full-scale Training Needs Analysis cannot be implemented yet as the performance management system is still under development; TNA activities will commence once performance data and competency mapping are fully available.</div>
+            </div>
+
+            <div class="content-section improvements">
+                <div class="section-title">💡 Improvement Suggestions</div>
+                <div class="section-content">Automate TNA through Oracle; align training programs with performance evaluations; integrate skill assessments into career progression.</div>
+            </div>
+
+            <div class="content-section initiatives">
+                <div class="section-title">🚀 New Initiatives</div>
+                <div class="section-content">AI-driven training recommendations; leadership development pathways; succession-focused training plans.</div>
+            </div>
+
+            <div class="content-section cumulative">
+                <div class="section-title">📈 Cumulative Achievements</div>
+                <div class="section-content">Oracle-driven TNA strategy finalized; groundwork laid for linking training initiatives to both skill improvement and succession planning.</div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Recruitment System -->
+        <div class="slide hidden">
+            <h2>Developing Recruitment & Appointment System <span class="status-badge">In Progress</span></h2>
+            
+            <div class="content-section achievements">
+                <div class="section-title">🎯 Prominent Achievements</div>
+                <div class="section-content">Recruitment workflows fully mapped; Manatal system currently streamlining and partially automating recruitment. Oracle Recruiting Cloud (ORC) implementation is progressing rapidly with a focus on AI integration and advanced features to achieve a 360° recruitment system aimed at reducing cost-per-hire and improving candidate experience.</div>
+            </div>
+
+            <div class="content-section challenges">
+                <div class="section-title">⚠️ Prominent Challenges</div>
+                <div class="section-content">Lengthy approval cycles and need for a more personalized candidate experience; transition challenges from Manatal to ORC.</div>
+            </div>
+
+            <div class="content-section improvements">
+                <div class="section-title">💡 Improvement Suggestions</div>
+                <div class="section-content">Simplify requisition approval workflows; leverage automation for candidate communication; enhance hiring manager visibility through dashboards.</div>
+            </div>
+
+            <div class="content-section initiatives">
+                <div class="section-title">🚀 New Initiatives</div>
+                <div class="section-content">AI-driven candidate scoring and matching; advanced analytics for cost optimization; launch of an employee referral platform.</div>
+            </div>
+
+            <div class="content-section cumulative">
+                <div class="section-title">📈 Cumulative Achievements</div>
+                <div class="section-content">Recruitment SOPs standardized; ORC implementation plan finalized and moving into configuration phase; strong foundation built for a next-gen recruitment process.</div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Career Succession Planning -->
+        <div class="slide hidden">
+            <h2>Career Succession Planning <span class="status-badge">In Progress</span></h2>
+            
+            <div class="content-section achievements">
+                <div class="section-title">🎯 Prominent Achievements</div>
+                <div class="section-content">Identified initial talent pool and marked key leadership and specialist roles as priority for succession planning.</div>
+            </div>
+
+            <div class="content-section challenges">
+                <div class="section-title">⚠️ Prominent Challenges</div>
+                <div class="section-content">No unified competency framework; lack of analytics for readiness.</div>
+            </div>
+
+            <div class="content-section improvements">
+                <div class="section-title">💡 Improvement Suggestions</div>
+                <div class="section-content">Build leadership pipeline; integrate succession with performance data.</div>
+            </div>
+
+            <div class="content-section initiatives">
+                <div class="section-title">🚀 New Initiatives</div>
+                <div class="section-content">Leadership development programs; career pathing models.</div>
+            </div>
+
+            <div class="content-section cumulative">
+                <div class="section-title">📈 Cumulative Achievements</div>
+                <div class="section-content">Framework in draft, talent data consolidation ongoing.</div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Competency Matrix -->
+        <div class="slide hidden">
+            <h2>Administrative Staff Competency Matrix <span class="status-badge">In Progress</span></h2>
+            
+            <div class="content-section achievements">
+                <div class="section-title">🎯 Prominent Achievements</div>
+                <div class="section-content">Draft competency library created; job profiles mapped to skills.</div>
+            </div>
+
+            <div class="content-section challenges">
+                <div class="section-title">⚠️ Prominent Challenges</div>
+                <div class="section-content">Difficulty in skill assessment standardization.</div>
+            </div>
+
+            <div class="content-section improvements">
+                <div class="section-title">💡 Improvement Suggestions</div>
+                <div class="section-content">Use Oracle Talent Management; develop assessment rubrics.</div>
+            </div>
+
+            <div class="content-section initiatives">
+                <div class="section-title">🚀 New Initiatives</div>
+                <div class="section-content">Annual competency review cycle.</div>
+            </div>
+
+            <div class="content-section cumulative">
+                <div class="section-title">📈 Cumulative Achievements</div>
+                <div class="section-content">Competency mapping 40% complete.</div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Social & Cultural Events -->
+        <div class="slide hidden">
+            <h2>Annual Plan for Social & Cultural Events <span class="status-badge">Completed</span></h2>
+            
+            <div class="content-section achievements">
+                <div class="section-title">🎯 Prominent Achievements</div>
+                <div class="section-content">Seasonal Celebrations/Employee Loyalty Programs</div>
+            </div>
+
+            <div class="content-section initiatives">
+                <div class="section-title">🚀 New Initiatives</div>
+                <div class="section-content">Employee wellness programs; Walaa Plus</div>
+            </div>
+
+            <div class="content-section cumulative">
+                <div class="section-title">📈 Cumulative Achievements</div>
+                <div class="section-content">Pilot engagement events launched successfully.</div>
+            </div>
+        </div>
+
+        <!-- Slide 10: HR Process Automation -->
+        <div class="slide hidden">
+            <h2>Automating HR Processes <span class="status-badge">In Progress</span></h2>
+            
+            <div class="content-section achievements">
+                <div class="section-title">🎯 Prominent Achievements</div>
+                <div class="section-content">Began migrating manual HR tasks to Oracle HCM; payroll partially automated.</div>
+            </div>
+
+            <div class="content-section challenges">
+                <div class="section-title">⚠️ Prominent Challenges</div>
+                <div class="section-content">System adoption challenges; need for staff training.</div>
+            </div>
+
+            <div class="content-section improvements">
+                <div class="section-title">💡 Improvement Suggestions</div>
+                <div class="section-content">Full system rollout; HRIS training programs; process redesign.</div>
+            </div>
+
+            <div class="content-section initiatives">
+                <div class="section-title">🚀 New Initiatives</div>
+                <div class="section-content">HR chatbot for employee queries; advanced analytics dashboards.</div>
+            </div>
+
+            <div class="content-section cumulative">
+                <div class="section-title">📈 Cumulative Achievements</div>
+                <div class="section-content">Automation pilot completed; system adoption underway.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function updateSlideVisibility() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.remove('hidden');
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.add('hidden');
+                    slide.classList.remove('active');
+                }
+            });
+        }
+
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+        }
+
+        function updateProgress() {
+            const progressBar = document.getElementById('progressBar');
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        function updateCounter() {
+            const counter = document.getElementById('slideCounter');
+            counter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        function changeSlide(direction) {
+            const newSlide = currentSlide + direction;
+            
+            if (newSlide >= 0 && newSlide < totalSlides) {
+                currentSlide = newSlide;
+                updateSlideVisibility();
+                updateNavigation();
+                updateProgress();
+                updateCounter();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                changeSlide(-1);
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                currentSlide = 0;
+                updateSlideVisibility();
+                updateNavigation();
+                updateProgress();
+                updateCounter();
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                currentSlide = totalSlides - 1;
+                updateSlideVisibility();
+                updateNavigation();
+                updateProgress();
+                updateCounter();
+            }
+        });
+
+        // Touch/swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swiped left - next slide
+                    changeSlide(1);
+                } else {
+                    // Swiped right - previous slide
+                    changeSlide(-1);
+                }
+            }
+        }
+
+        // Initialize
+        updateSlideVisibility();
+        updateNavigation();
+        updateProgress();
+        updateCounter();
+
+        // Auto-advance slides every 30 seconds (optional)
+        // setInterval(() => {
+        //     if (currentSlide < totalSlides - 1) {
+        //         changeSlide(1);
+        //     }
+        // }, 30000);
+    </script>
+</body>
+</html>
